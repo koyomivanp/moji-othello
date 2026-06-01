@@ -1,0 +1,769 @@
+[gd_scene format=3 uid="uid://buwdphlfcfxm5"]
+
+[ext_resource type="Script" uid="uid://dlo28u8osl3n2" path="res://scripts/board.gd" id="1_board"]
+[ext_resource type="Script" uid="uid://b55coah2rq15e" path="res://scripts/game_audio.gd" id="2_audio"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_side"]
+bg_color = Color(0.07, 0.09, 0.13, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.58, 0.22, 0.85)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_center_frame"]
+bg_color = Color(0.12, 0.16, 0.14, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.72, 0.58, 0.24, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 12
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 1
+background_color = Color(0.18, 0.22, 0.2, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.95, 0.94, 0.92, 1)
+ambient_light_energy = 0.95
+tonemap_mode = 2
+tonemap_exposure = 1.15
+ssao_enabled = false
+glow_enabled = false
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+size = Vector3(7.2, 0.12, 7.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_board"]
+albedo_color = Color(0.34, 0.48, 0.36, 1)
+roughness = 0.82
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choice"]
+bg_color = Color(0.12, 0.16, 0.22, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.55, 0.65, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choice_hover"]
+bg_color = Color(0.18, 0.24, 0.32, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.82, 0.35, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_overlay"]
+bg_color = Color(0.05, 0.07, 0.11, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.78, 0.62, 0.24, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 16
+
+[node name="Main" type="Control" unique_id=234447357]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_board")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1916826534]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.06, 0.09, 1)
+
+[node name="GameAudio" type="Node" parent="." unique_id=1391520464]
+script = ExtResource("2_audio")
+
+[node name="LeftPanel" type="Panel" parent="." unique_id=1953074665]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 280.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_side")
+
+[node name="TitleLabel" type="Label" parent="LeftPanel" unique_id=410272803]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 24.0
+offset_right = 260.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0.95, 0.82, 0.38, 1)
+theme_override_font_sizes/font_size = 32
+text = "文字オセロ"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="LeftPanel" unique_id=2000898719]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 62.0
+offset_right = 264.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0.65, 0.72, 0.8, 1)
+theme_override_font_sizes/font_size = 14
+text = "ことばで ひっくり返せ!（2〜4文字）"
+horizontal_alignment = 1
+
+[node name="TurnSection" type="Label" parent="LeftPanel" unique_id=803897482]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 108.0
+offset_right = 260.0
+offset_bottom = 132.0
+theme_override_colors/font_color = Color(0.55, 0.62, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+text = "— ターン —"
+horizontal_alignment = 1
+
+[node name="TurnBlack" type="Panel" parent="LeftPanel" unique_id=1080322106]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 140.0
+offset_right = 256.0
+offset_bottom = 196.0
+
+[node name="Label" type="Label" parent="LeftPanel/TurnBlack" unique_id=644706025]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 80.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 22
+text = "くろ"
+
+[node name="ScoreNum" type="Label" parent="LeftPanel/TurnBlack" unique_id=579051890]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 4.0
+offset_right = 220.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 2
+
+[node name="ScoreBlackBar" type="ProgressBar" parent="LeftPanel/TurnBlack" unique_id=1109052145]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 44.0
+offset_right = 220.0
+offset_bottom = 58.0
+max_value = 36.0
+show_percentage = false
+
+[node name="TurnWhite" type="Panel" parent="LeftPanel" unique_id=690417426]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 208.0
+offset_right = 256.0
+offset_bottom = 264.0
+
+[node name="Label" type="Label" parent="LeftPanel/TurnWhite" unique_id=1681986044]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 80.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 22
+text = "しろ"
+
+[node name="ScoreNum" type="Label" parent="LeftPanel/TurnWhite" unique_id=823721970]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 4.0
+offset_right = 220.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 2
+
+[node name="ScoreWhiteBar" type="ProgressBar" parent="LeftPanel/TurnWhite" unique_id=1982320173]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 44.0
+offset_right = 220.0
+offset_bottom = 58.0
+max_value = 36.0
+show_percentage = false
+
+[node name="MoveLabel" type="Label" parent="LeftPanel" unique_id=1781463378]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 284.0
+offset_right = 256.0
+offset_bottom = 316.0
+theme_override_font_sizes/font_size = 20
+text = "手数: 0"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="LeftPanel" unique_id=1701059865]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 340.0
+offset_right = 260.0
+offset_bottom = 480.0
+theme_override_colors/font_color = Color(0.82, 0.88, 0.94, 1)
+theme_override_font_sizes/font_size = 17
+text = "もじを えらんで
+マスを クリック"
+autowrap_mode = 3
+
+[node name="WordFlash" type="Label" parent="LeftPanel" unique_id=1866969687]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 500.0
+offset_right = 264.0
+offset_bottom = 560.0
+theme_override_colors/font_color = Color(1, 0.92, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "「あい」"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HelpButton" type="Button" parent="LeftPanel" unique_id=678417595]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 640.0
+offset_right = 192.0
+offset_bottom = 688.0
+theme_override_font_sizes/font_size = 18
+text = "遊び方 ?"
+
+[node name="DictButton" type="Button" parent="LeftPanel" unique_id=772514085]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 580.0
+offset_right = 136.0
+offset_bottom = 628.0
+theme_override_font_sizes/font_size = 16
+text = "ことば一覧"
+
+[node name="SettingsHudButton" type="Button" parent="LeftPanel" unique_id=143137121]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 580.0
+offset_right = 264.0
+offset_bottom = 628.0
+theme_override_font_sizes/font_size = 16
+text = "音量"
+
+[node name="BoardFrame" type="Panel" parent="." unique_id=1003238311]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 288.0
+offset_top = 12.0
+offset_right = -252.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_center_frame")
+
+[node name="GameViewportContainer" type="SubViewportContainer" parent="BoardFrame" unique_id=203966706]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="BoardFrame/GameViewportContainer" unique_id=839650406]
+handle_input_locally = false
+physics_object_picking = true
+size = Vector2i(724, 680)
+render_target_update_mode = 4
+
+[node name="GameWorld" type="Node3D" parent="BoardFrame/GameViewportContainer/SubViewport" unique_id=97326611]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="BoardFrame/GameViewportContainer/SubViewport/GameWorld" unique_id=253068159]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="BoardFrame/GameViewportContainer/SubViewport/GameWorld" unique_id=435067532]
+transform = Transform3D(0.965926, -0.183013, 0.183013, 0, 0.707107, 0.707107, -0.258819, -0.683013, 0.683013, 1, 12, 3)
+light_color = Color(1, 0.99, 0.95, 1)
+light_energy = 1.35
+
+[node name="FillLight" type="DirectionalLight3D" parent="BoardFrame/GameViewportContainer/SubViewport/GameWorld" unique_id=1277226931]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, -2, 8, -1)
+light_color = Color(0.88, 0.92, 1, 1)
+light_energy = 0.65
+
+[node name="BoardPivot" type="Node3D" parent="BoardFrame/GameViewportContainer/SubViewport/GameWorld" unique_id=1053743923]
+
+[node name="Camera3D" type="Camera3D" parent="BoardFrame/GameViewportContainer/SubViewport/GameWorld/BoardPivot" unique_id=1825894424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.5, 3.2)
+projection = 1
+current = true
+size = 7.2
+far = 100.0
+
+[node name="BoardRoot" type="Node3D" parent="BoardFrame/GameViewportContainer/SubViewport/GameWorld/BoardPivot" unique_id=1302677058]
+
+[node name="BoardBase" type="MeshInstance3D" parent="BoardFrame/GameViewportContainer/SubViewport/GameWorld/BoardPivot/BoardRoot" unique_id=990311190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+mesh = SubResource("BoxMesh_board")
+surface_material_override/0 = SubResource("StandardMaterial3D_board")
+
+[node name="RightPanel" type="Panel" parent="." unique_id=462055090]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_side")
+
+[node name="HandLabel" type="Label" parent="RightPanel" unique_id=1951805065]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 28.0
+offset_right = 228.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0.95, 0.82, 0.38, 1)
+theme_override_font_sizes/font_size = 24
+text = "つかう もじ"
+horizontal_alignment = 1
+
+[node name="HandHint" type="Label" parent="RightPanel" unique_id=1598414650]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 64.0
+offset_right = 228.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0.55, 0.62, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+text = "クリックで 選択"
+horizontal_alignment = 1
+
+[node name="Choice1" type="Button" parent="RightPanel" unique_id=239519740]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 108.0
+offset_right = 212.0
+offset_bottom = 196.0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_choice")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_choice_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_choice_hover")
+text = "あ"
+
+[node name="Choice2" type="Button" parent="RightPanel" unique_id=941156797]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 208.0
+offset_right = 212.0
+offset_bottom = 296.0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_choice")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_choice_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_choice_hover")
+text = "い"
+
+[node name="Choice3" type="Button" parent="RightPanel" unique_id=1403236662]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 308.0
+offset_right = 212.0
+offset_bottom = 396.0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_choice")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_choice_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_choice_hover")
+text = "う"
+
+[node name="Choice4" type="Button" parent="RightPanel" unique_id=1914808891]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 408.0
+offset_right = 212.0
+offset_bottom = 496.0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_choice")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_choice_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_choice_hover")
+text = "え"
+
+[node name="Choice5" type="Button" parent="RightPanel" unique_id=1644940717]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 508.0
+offset_right = 212.0
+offset_bottom = 596.0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_choice")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_choice_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_choice_hover")
+text = "お"
+
+[node name="PassButton" type="Button" parent="RightPanel" unique_id=1942402194]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 612.0
+offset_right = 212.0
+offset_bottom = 660.0
+theme_override_font_sizes/font_size = 20
+text = "パスする"
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=611220825]
+
+[node name="StartPanel" type="Panel" parent="UI" unique_id=434259763]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_overlay")
+
+[node name="Title" type="Label" parent="UI/StartPanel" unique_id=951717890]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -140.0
+offset_right = 280.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.38, 1)
+theme_override_font_sizes/font_size = 56
+text = "文字オセロ"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="UI/StartPanel" unique_id=1865572239]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -48.0
+offset_right = 320.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 22
+text = "ことばを つくって ひっくり返せ!"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="UI/StartPanel" unique_id=410144656]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = 32.0
+offset_right = 120.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 26
+text = "はじめる"
+
+[node name="PvpButton" type="Button" parent="UI/StartPanel" unique_id=486251984]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = 24.0
+offset_right = 150.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "2人で 対戦"
+
+[node name="CpuButton" type="Button" parent="UI/StartPanel" unique_id=1385475836]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = 84.0
+offset_right = 150.0
+offset_bottom = 132.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "CPU対戦"
+
+[node name="SettingsButton" type="Button" parent="UI/StartPanel" unique_id=102006203]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = 148.0
+offset_right = 90.0
+offset_bottom = 188.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "音量設定"
+
+[node name="HelpPanel" type="Panel" parent="UI" unique_id=1310935233]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_overlay")
+
+[node name="HelpText" type="Label" parent="UI/HelpPanel" unique_id=2089546930]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -200.0
+offset_right = 340.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "【遊び方】
+1. 右から もじを1つ選び 空マスに置く
+2. 使った文字は そのスロットだけ 新しい文字に入れ替わる
+3. 横・縦に 2〜4文字の ことば → 相手の駒だけ 反転!
+4. 置けないときは「パス」
+5. 盤面が 埋まるか 両者パスで 終了
+
+2人対戦 / CPU対戦 | 辞書ボタンで 登録語を確認
+Esc … ヘルプを ひらく / とじる"
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="UI/HelpPanel" unique_id=1167997198]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = 140.0
+offset_right = 80.0
+offset_bottom = 188.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "とじる"
+
+[node name="GameOverPanel" type="Panel" parent="UI" unique_id=1904519570]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_overlay")
+
+[node name="ResultLabel" type="Label" parent="UI/GameOverPanel" unique_id=796399504]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -90.0
+offset_right = 240.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.38, 1)
+theme_override_font_sizes/font_size = 44
+text = "くろの 勝ち!"
+horizontal_alignment = 1
+
+[node name="ResultDetailLabel" type="Label" parent="UI/GameOverPanel" unique_id=1397106813]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -24.0
+offset_right = 260.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 22
+text = "くろ: 0  しろ: 0"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="UI/GameOverPanel" unique_id=878163208]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = 36.0
+offset_right = 110.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "もう一度 あそぶ"
+
+[node name="DictPanel" type="Panel" parent="UI" unique_id=838575300]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_overlay")
+
+[node name="DictTitle" type="Label" parent="UI/DictPanel" unique_id=1648594485]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 40.0
+offset_right = 960.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 28
+text = "ことば 一覧"
+horizontal_alignment = 1
+
+[node name="DictCountLabel" type="Label" parent="UI/DictPanel" unique_id=1921947802]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 78.0
+offset_right = 960.0
+offset_bottom = 104.0
+theme_override_font_sizes/font_size = 16
+text = "登録語数: 0"
+horizontal_alignment = 1
+
+[node name="DictScroll" type="ScrollContainer" parent="UI/DictPanel" unique_id=1860167508]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 112.0
+offset_right = 980.0
+offset_bottom = 620.0
+
+[node name="DictText" type="Label" parent="UI/DictPanel/DictScroll" unique_id=1181096969]
+custom_minimum_size = Vector2(660, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="DictCloseButton" type="Button" parent="UI/DictPanel" unique_id=126419289]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 640.0
+offset_right = 720.0
+offset_bottom = 688.0
+theme_override_font_sizes/font_size = 20
+text = "とじる"
+
+[node name="SettingsPanel" type="Panel" parent="UI" unique_id=628352933]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_overlay")
+
+[node name="SettingsTitle" type="Label" parent="UI/SettingsPanel" unique_id=2038536020]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 200.0
+offset_right = 860.0
+offset_bottom = 248.0
+theme_override_font_sizes/font_size = 28
+text = "音量設定"
+horizontal_alignment = 1
+
+[node name="SfxLabel" type="Label" parent="UI/SettingsPanel" unique_id=1137103419]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 280.0
+offset_right = 520.0
+offset_bottom = 308.0
+text = "効果音"
+
+[node name="SfxSlider" type="HSlider" parent="UI/SettingsPanel" unique_id=773498055]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 280.0
+offset_right = 900.0
+offset_bottom = 308.0
+value = 85.0
+
+[node name="BgmLabel" type="Label" parent="UI/SettingsPanel" unique_id=498585831]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 340.0
+offset_right = 520.0
+offset_bottom = 368.0
+text = "BGM"
+
+[node name="BgmSlider" type="HSlider" parent="UI/SettingsPanel" unique_id=1560863945]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 340.0
+offset_right = 900.0
+offset_bottom = 368.0
+value = 35.0
+
+[node name="SettingsCloseButton" type="Button" parent="UI/SettingsPanel" unique_id=1326333102]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 420.0
+offset_right = 740.0
+offset_bottom = 468.0
+theme_override_font_sizes/font_size = 20
+text = "とじる"
